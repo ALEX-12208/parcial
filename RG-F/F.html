@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus - Únete a la comunidad</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .input-field {
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .btn-register {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      border-radius: 12px;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-register:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-register:active {
+      transform: translateY(0);
+    }
+
+    .success-message {
+      background: #10b981;
+      color: white;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      animation: slideIn 0.3s ease;
+    }
+
+    .error-message {
+      background: #ef4444;
+      color: white;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-link {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .login-link:hover {
+      color: #764ba2;
+    }
+
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .feature-box {
+      text-align: center;
+      padding: 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="h-full gradient-bg flex items-center justify-center p-4 overflow-auto">
+   <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"><!-- Columna izquierda - Información -->
+    <div class="text-white hidden lg:block">
+     <h1 class="text-5xl font-bold mb-6" id="main-title">Nexus</h1>
+     <p class="text-xl mb-12 opacity-90" id="tagline">Conecta, comparte y crece con nuestra comunidad</p>
+     <div class="space-y-6">
+      <div class="feature-box">
+       <div class="feature-icon">
+        🌐
+       </div>
+       <h3 class="font-semibold text-lg">Red Global</h3>
+       <p class="text-sm opacity-80 mt-2">Conecta con personas de todo el mundo</p>
+      </div>
+      <div class="feature-box">
+       <div class="feature-icon">
+        🔒
+       </div>
+       <h3 class="font-semibold text-lg">Privacidad Protegida</h3>
+       <p class="text-sm opacity-80 mt-2">Tu información está segura con nosotros</p>
+      </div>
+      <div class="feature-box">
+       <div class="feature-icon">
+        ⚡
+       </div>
+       <h3 class="font-semibold text-lg">Súper Rápido</h3>
+       <p class="text-sm opacity-80 mt-2">Experiencia fluida y sin interrupciones</p>
+      </div>
+     </div>
+    </div><!-- Columna derecha - Formulario -->
+    <div class="glass-effect p-8 rounded-2xl shadow-2xl">
+        <br>
+        <br>
+        <br>
+     <h2 class="text-3xl font-bold text-gray-900 mb-2">Crear Cuenta</h2>
+     <p class="text-gray-600 mb-8">Únete a Nexus en segundos</p>
+     <div id="message-container"></div>
+     <form id="registerForm" class="space-y-4"><!-- Nombre completo -->
+      <div><label for="fullname" class="block text-sm font-semibold text-gray-700 mb-2"> Nombre Completo </label> <input type="text" id="fullname" name="fullname" class="input-field w-full" placeholder="Juan Pérez" required>
+      </div><!-- Email -->
+      <div><label for="email" class="block text-sm font-semibold text-gray-700 mb-2"> Correo Electrónico </label> <input type="email" id="email" name="email" class="input-field w-full" placeholder="tu@email.com" required>
+      </div><!-- Usuario -->
+      <div><label for="username" class="block text-sm font-semibold text-gray-700 mb-2"> Nombre de Usuario </label> <input type="text" id="username" name="username" class="input-field w-full" placeholder="@tunombreusuario" required>
+      </div><!-- Contraseña -->
+      <div><label for="password" class="block text-sm font-semibold text-gray-700 mb-2"> Contraseña </label> <input type="password" id="password" name="password" class="input-field w-full" placeholder="Mínimo 8 caracteres" required>
+      </div><!-- Confirmar Contraseña -->
+      <div><label for="confirmPassword" class="block text-sm font-semibold text-gray-700 mb-2"> Confirmar Contraseña </label> <input type="password" id="confirmPassword" name="confirmPassword" class="input-field w-full" placeholder="Repite tu contraseña" required>
+      </div><!-- Términos -->
+      <div class="flex items-start"><input type="checkbox" id="terms" name="terms" class="mt-1 w-4 h-4 cursor-pointer" required> <label for="terms" class="ml-3 text-sm text-gray-700"> Acepto los <a href="#" class="login-link">términos y condiciones</a> y la <a href="#" class="login-link">política de privacidad</a> </label>
+      </div><!-- Botón registro --> <button type="submit" class="btn-register mt-6" id="submitBtn"> Crear mi Cuenta </button>
+     </form><!-- Link login -->
+     <p class="text-center mt-6 text-gray-700">¿Ya tienes cuenta? <a href="#" class="login-link">Inicia sesión aquí</a></p>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default config
+    const defaultConfig = {
+      app_title: "Nexus",
+      tagline: "Conecta, comparte y crece con nuestra comunidad",
+      button_text: "Crear mi Cuenta"
+    };
+
+    let config = { ...defaultConfig };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...newConfig };
+          
+          // Update title
+          const titleEl = document.getElementById('main-title');
+          if (titleEl) {
+            titleEl.textContent = config.app_title || defaultConfig.app_title;
+          }
+          
+          // Update tagline
+          const taglineEl = document.getElementById('tagline');
+          if (taglineEl) {
+            taglineEl.textContent = config.tagline || defaultConfig.tagline;
+          }
+          
+          // Update button text
+          const submitBtn = document.getElementById('submitBtn');
+          if (submitBtn) {
+            submitBtn.textContent = config.button_text || defaultConfig.button_text;
+          }
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ["app_title", cfg.app_title || defaultConfig.app_title],
+          ["tagline", cfg.tagline || defaultConfig.tagline],
+          ["button_text", cfg.button_text || defaultConfig.button_text]
+        ])
+      });
+    }
+
+    // Form validation and submission
+    const form = document.getElementById('registerForm');
+    const messageContainer = document.getElementById('message-container');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Clear previous messages
+      messageContainer.innerHTML = '';
+
+      // Get form values
+      const fullname = document.getElementById('fullname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const termsAccepted = document.getElementById('terms').checked;
+
+      // Validations
+      if (!fullname || !email || !username || !password || !confirmPassword) {
+        showError('Por favor completa todos los campos');
+        return;
+      }
+
+      if (fullname.length < 3) {
+        showError('El nombre debe tener al menos 3 caracteres');
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        showError('Por favor ingresa un correo válido');
+        return;
+      }
+
+      if (username.length < 3) {
+        showError('El nombre de usuario debe tener al menos 3 caracteres');
+        return;
+      }
+
+      if (password.length < 8) {
+        showError('La contraseña debe tener al menos 8 caracteres');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showError('Las contraseñas no coinciden');
+        return;
+      }
+
+      if (!termsAccepted) {
+        showError('Debes aceptar los términos y condiciones');
+        return;
+      }
+
+      // Success
+      showSuccess(`¡Bienvenido ${fullname}! Tu cuenta ha sido creada exitosamente`);
+      form.reset();
+      
+      // Reset form after delay
+      setTimeout(() => {
+        messageContainer.innerHTML = '';
+      }, 3000);
+    });
+
+    function isValidEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+
+    function showError(message) {
+      messageContainer.innerHTML = `
+        <div class="error-message">
+          <strong>⚠️ Error:</strong> ${message}
+        </div>
+      `;
+    }
+
+    function showSuccess(message) {
+      messageContainer.innerHTML = `
+        <div class="success-message">
+          <strong>✓ ¡Éxito!</strong> ${message}
+        </div>
+      `;
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ce6785115efc7d5',t:'MTc3MTE3NTk2NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

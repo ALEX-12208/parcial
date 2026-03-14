@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Laberinto Difícil + Volver Arriba</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      background-color: #f0f0f0;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    #laberinto {
+      display: grid;
+      grid-template-columns: repeat(20, 30px);
+      grid-template-rows: repeat(20, 30px);
+      gap: 1px;
+      margin: 20px auto;
+      width: max-content;
+    }
+
+    .celda {
+      width: 30px;
+      height: 30px;
+      background-color: white;
+      border: 1px solid #ccc;
+    }
+
+    .pared {
+      background-color: black;
+    }
+
+    .jugador {
+      background-color: blue;
+    }
+
+    .salida {
+      background-color: red;
+    }
+
+    /* Botón volver arriba */
+    #volverArriba {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      font-size: 24px;
+      padding: 10px;
+      border: none;
+      background-color: #3498db;
+      color: white;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      z-index: 1000;
+    }
+
+    #volverArriba:hover {
+      background-color: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧩 Laberinto Difícil</h1>
+  <p>Usa las teclas de flecha para mover el jugador 🟦 hasta la salida 🟥</p>
+
+  <div id="laberinto"></div>
+
+  <!-- Botón para volver arriba -->
+  <button id="volverArriba" title="Volver arriba">⬆</button>
+
+  <script>
+    const mapa = [
+      "####################",
+      "#             #    #",
+      "# ### # ##### # ## #",
+      "# # # #   #        #",
+      "# # ##### ######## #",
+      "#     #     #      #",
+      "## #### ###### #####",
+      "#   # #   #        #",
+      "# ### ### # ## ### #",
+      "# #     # #  #   # #",
+      "# ### # # ## ### # #",
+      "#   # #   #    ### #",
+      "# # # ######## # # #",
+      "#  ###       #   # #",
+      "# ########## ##### #",
+      "#       ######     #",
+      "## ### ### # ##### #",
+      "#     #### #   #   #",
+      "# ######## ####### #",
+      "#S################E#",
+    ];
+
+    const laberintoDiv = document.getElementById("laberinto");
+    let jugadorX = 1;
+    let jugadorY = 19;
+
+    function renderizarLaberinto() {
+      laberintoDiv.innerHTML = "";
+
+      for (let y = 0; y < mapa.length; y++) {
+        for (let x = 0; x < mapa[y].length; x++) {
+          const celda = document.createElement("div");
+          celda.classList.add("celda");
+
+          if (mapa[y][x] === "#") celda.classList.add("pared");
+          if (x === jugadorX && y === jugadorY) celda.classList.add("jugador");
+          if (mapa[y][x] === "E") celda.classList.add("salida");
+
+          laberintoDiv.appendChild(celda);
+        }
+      }
+    }
+
+    function mover(dx, dy) {
+      const nuevoX = jugadorX + dx;
+      const nuevoY = jugadorY + dy;
+
+      if (mapa[nuevoY][nuevoX] !== "#") {
+        jugadorX = nuevoX;
+        jugadorY = nuevoY;
+        renderizarLaberinto();
+
+        if (mapa[nuevoY][nuevoX] === "E") {
+          setTimeout(() => {
+            alert("🎉 ¡Has llegado a la salida!");
+          }, 100);
+        }
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      switch (e.key) {
+        case "ArrowUp":
+          mover(0, -1);
+          break;
+        case "ArrowDown":
+          mover(0, 1);
+          break;
+        case "ArrowLeft":
+          mover(-1, 0);
+          break;
+        case "ArrowRight":
+          mover(1, 0);
+          break;
+      }
+    });
+
+    renderizarLaberinto();
+
+    // Funcionalidad del botón volver arriba
+    const btn = document.getElementById("volverArriba");
+
+    window.onscroll = function () {
+      btn.style.display = window.scrollY > 100 ? "block" : "none";
+    };
+
+    btn.onclick = function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  </script>
+</body>
+</html>

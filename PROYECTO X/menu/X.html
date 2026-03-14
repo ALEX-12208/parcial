@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piedra, Papel o Tijeras</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f2f2f2;
+      padding-top: 50px;
+    }
+    h1 {
+      font-size: 2em;
+    }
+    .botones button {
+      font-size: 1.2em;
+      margin: 10px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+    .resultado {
+      margin-top: 20px;
+      font-size: 1.5em;
+    }
+  </style>
+</head>
+<body>
+  <h1>🪨 Piedra, 📄 Papel o ✂ Tijeras</h1>
+  <div class="botones">
+    <button onclick="jugar('piedra')">🪨 Piedra</button>
+    <button onclick="jugar('papel')">📄 Papel</button>
+    <button onclick="jugar('tijeras')">✂ Tijeras</button>
+  </div>
+  <div class="resultado" id="resultado"></div>
+
+  <script>
+    function jugar(eleccionJugador) {
+      const opciones = ["piedra", "papel", "tijeras"];
+      const eleccionCPU = opciones[Math.floor(Math.random() * 3)];
+
+      let resultado = "";
+
+      if (eleccionJugador === eleccionCPU) {
+        resultado = "¡Empate! Ambos eligieron " + eleccionJugador;
+      } else if (
+        (eleccionJugador === "piedra" && eleccionCPU === "tijeras") ||
+        (eleccionJugador === "papel" && eleccionCPU === "piedra") ||
+        (eleccionJugador === "tijeras" && eleccionCPU === "papel")
+      ) {
+        resultado = "¡Ganaste! " + eleccionJugador + " vence a " + eleccionCPU;
+      } else {
+        resultado = "¡Perdiste! " + eleccionCPU + " vence a " + eleccionJugador;
+      }
+
+      document.getElementById("resultado").textContent = resultado;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<h1>es para darle encabezados, es el mas grade y se va reduciendo mientras que vaya diminuyendo de numero</h1>
+<h2></h3>
+<h3></h3>
+<h4></h4>
+<h5></h5>
+<h6></h6>
+
+<title> para el titulo que se la vaya a dar a la pagina </title>
+<button> para crear un boton con caulquier texto posible</button>
+<br> es un pequeño salto de texto como en punto aparte,esta etiqueta es una vacia o auto-cerrada
+<strong> para darle negrita a una parte especifica del texto </strong>
+<p> para indicar caul es el parrafo </p>
+<em> hace una parte del texto se vuelva tipo cursiva </em>
+<a href=""> se usa para crear un enlace de otra pagina </a>
+<body>se utiliza para darle cuerpo sin que el usuario vea lo que se escribio en la etiqueta</body>
